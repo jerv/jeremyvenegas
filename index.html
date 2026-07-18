@@ -3,20 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jeremy Venegas — Product-minded builder with over 10 years shipping web and mobile products.">
-    <meta name="theme-color" content="#0a0a0a">
-    <title>Jeremy Venegas</title>
+    <meta name="description" content="Jeremy Venegas — Product-minded designer and developer working across product, marketing, web, mobile, and AI.">
+    <meta name="theme-color" content="#f7f7f4">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var theme;
+
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'light' || savedTheme === 'dark') {
+                    theme = savedTheme;
+                }
+            } catch (error) {
+                // Storage can be unavailable in privacy-focused browsers.
+            }
+
+            if (!theme) {
+                var hour = new Date().getHours();
+                theme = hour >= 7 && hour < 19 ? 'light' : 'dark';
+            }
+
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+            document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f7f7f4' : '#0a0a0a';
+        })();
+    </script>
+    <title>Jeremy Venegas — Design, Development &amp; Product</title>
+    <link rel="canonical" href="https://jeremyvenegas.com/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Jeremy Venegas">
-    <meta property="og:description" content="Product-minded builder with over 10 years shipping web and mobile products.">
-    <meta property="og:image" content="https://jerv.github.io/jeremyvenegas/img/og-image.png">
-    <meta property="og:url" content="https://jerv.github.io/jeremyvenegas/">
+    <meta property="og:title" content="Jeremy Venegas — Design, Development &amp; Product">
+    <meta property="og:description" content="Product-minded designer and developer working across product, marketing, web, mobile, and AI.">
+    <meta property="og:image" content="https://jeremyvenegas.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jeremy Venegas — Design, code, ship.">
+    <meta property="og:url" content="https://jeremyvenegas.com/">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jeremy Venegas">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeremy Venegas — Design, Development &amp; Product">
+    <meta name="twitter:description" content="Product-minded designer and developer working across product, marketing, web, mobile, and AI.">
+    <meta name="twitter:image" content="https://jeremyvenegas.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Jeremy Venegas — Design, code, ship.">
 
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text x='2' y='13' font-size='13' fill='white'>J</text></svg>" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.svg?v=5" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=5">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,11 +68,42 @@
                 <a href="#" class="header-name">Jeremy Venegas</a>
                 <span class="header-subtitle">Product-minded builder</span>
             </div>
-            <nav class="header-nav">
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </nav>
+            <div class="header-actions">
+                <nav class="header-nav" aria-label="Primary navigation">
+                    <a href="#experience">Experience</a>
+                    <a href="#resume">Resume</a>
+                    <a href="#projects" class="nav-projects">Projects</a>
+                    <a href="#contact" class="nav-contact">Contact</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+                    <span class="theme-icon theme-icon-sun" aria-hidden="true"></span>
+                    <span class="theme-icon theme-icon-moon" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="mobile-header-actions">
+                <a href="#contact" class="mobile-contact-link">Contact</a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open menu" title="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span class="menu-toggle-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+                <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+                    <a href="#experience">Experience</a>
+                    <a href="#resume">Resume</a>
+                    <a href="#projects">Projects</a>
+                </nav>
+                <button class="mobile-theme-control" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+                    <span data-theme-label>Light theme</span>
+                    <span class="mobile-theme-icon" aria-hidden="true">
+                        <span class="theme-icon theme-icon-sun"></span>
+                        <span class="theme-icon theme-icon-moon"></span>
+                    </span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -49,25 +114,116 @@
             <div class="hero-glow"></div>
             <div class="container">
                 <div class="hero-content">
-                    <h1 class="hero-title">Design, code, ship.</h1>
+                    <h1 class="hero-title accent-gradient-text">Design, code, ship.</h1>
                     <div class="hero-bio">
-                        <p>Over a decade shipping web and mobile products — designing interfaces, writing code, and thinking about what makes a product actually useful. I've built at dev shops, designed for SaaS platforms, and shipped my own apps to the App Store.</p>
+                        <p>I have over a decade of experience shipping web and mobile products — designing interfaces, writing code, and thinking about what makes a product truly useful. I’ve worked at development shops, designed for SaaS platforms, and shipped my own apps to the App Store.</p>
                     </div>
                     <div class="hero-links">
                         <a href="mailto:jeremymvenegas@gmail.com">Email</a>
                         <a href="https://www.linkedin.com/in/jeremyvenegas785835/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="https://github.com/jerv" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="https://x.com/severalbits" target="_blank" rel="noopener noreferrer">X</a>
                         <span class="hero-location">Los Angeles, CA</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Experience -->
-        <section id="experience" class="experience">
+        <!-- Experience Overview -->
+        <section id="experience" class="career-overview">
             <div class="container">
                 <h2 class="section-title">Experience</h2>
+
+                <div class="career-intro">
+                    <div>
+                        <h3 class="career-headline accent-gradient-text">Learning by Doing.</h3>
+                        <p class="career-origin">Self-taught. From California. Building professionally since high school.</p>
+                    </div>
+                    <p class="career-summary">My work has moved between design, engineering, product, and marketing—but the throughline is understanding a product clearly enough to make it more useful.</p>
+                </div>
+
+                <div class="career-metrics">
+                    <article class="career-card">
+                        <div class="career-card-topline">
+                            <span class="career-card-icon" aria-hidden="true">✦</span>
+                            <h3>Design</h3>
+                            <strong class="career-card-value">15+ Years</strong>
+                        </div>
+                        <p>Design-led roles across development services, B2B SaaS, mobile apps, and connected hardware products.</p>
+                    </article>
+
+                    <article class="career-card">
+                        <div class="career-card-topline">
+                            <span class="career-card-icon" aria-hidden="true">&lt;/&gt;</span>
+                            <h3>Development</h3>
+                            <strong class="career-card-value">10+ Years</strong>
+                        </div>
+                        <p>Frontend and software work across development services, client products, web, mobile, and local AI.</p>
+                    </article>
+
+                    <article class="career-card">
+                        <div class="career-card-topline">
+                            <span class="career-card-icon" aria-hidden="true">▦</span>
+                            <h3>Product</h3>
+                            <strong class="career-card-value">3 Years</strong>
+                        </div>
+                        <p>Product work across B2B SaaS and connected hardware, spanning roadmap input, workflow prioritization, customer needs, and cross-functional planning.</p>
+                    </article>
+
+                    <article class="career-card">
+                        <div class="career-card-topline">
+                            <span class="career-card-icon" aria-hidden="true">↑</span>
+                            <h3>Marketing</h3>
+                            <strong class="career-card-value">3 Years</strong>
+                        </div>
+                        <p>Positioning, launches, sales enablement, internal communications, and product knowledge across hardware, software, residential, and retail markets.</p>
+                    </article>
+                </div>
+
+                <div class="career-now">
+                    <span class="career-now-label">Now</span>
+                    <p>Building web, mobile, and local AI products through client and product work.</p>
+                </div>
+
+                <div class="career-details">
+                    <div class="career-detail-group">
+                        <h3>Team Environments</h3>
+                        <ul class="career-tags">
+                            <li>Design Teams</li>
+                            <li>Development Shops</li>
+                            <li>Product Teams</li>
+                            <li>Marketing Teams</li>
+                            <li>Cross-Functional Teams</li>
+                            <li>Client Work</li>
+                        </ul>
+                    </div>
+                    <div class="career-detail-group">
+                        <h3>Industries + Product Types</h3>
+                        <ul class="career-tags">
+                            <li>B2B SaaS</li>
+                            <li>Mass Communications</li>
+                            <li>Smart Lockers</li>
+                            <li>Developer Shops</li>
+                            <li>Web + Mobile</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="career-exploring">
+                    <h3>Currently Exploring</h3>
+                    <ul class="studies-list">
+                        <li>Agent Knowledge Platforms</li>
+                        <li>AI Agents</li>
+                        <li>Agentic Coding</li>
+                        <li>RAG (Retrieval-Augmented Generation)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume -->
+        <section id="resume" class="experience">
+            <div class="container">
+                <h2 class="section-title">Resume</h2>
 
                 <div class="experience-list">
 
@@ -194,10 +350,6 @@
 
                 </div>
 
-                <div class="experience-origin">
-                    <p>Self-taught. From California. Started professional straight out of high school.</p>
-                </div>
-
             </div>
         </section>
 
@@ -206,12 +358,17 @@
             <div class="container">
                 <h2 class="section-title">Projects</h2>
 
+                <div class="career-now projects-context">
+                    <span class="career-now-label">Context</span>
+                    <p>Most past work was completed under contract or NDA and is either private, outdated, or no longer live.</p>
+                </div>
+
                 <div class="experience-list">
 
                     <!-- Edgebric -->
                     <div class="experience-item project-item">
                         <div class="project-header">
-                            <img src="img/edgebric_logo.svg" alt="Edgebric logo" class="project-icon">
+                            <img src="img/edgebric_logo.svg" alt="Edgebric logo" class="project-icon project-icon-monochrome">
                             <div class="project-header-content">
                                 <div class="experience-header">
                                     <div>
@@ -251,20 +408,6 @@
                     </div>
 
                 </div>
-                <p class="projects-note">Most past work was completed under contract or NDA and is either private, outdated, or no longer live.</p>
-            </div>
-        </section>
-
-        <!-- Currently Exploring -->
-        <section class="studies">
-            <div class="container">
-                <h2 class="section-title">Currently Exploring</h2>
-                <ul class="studies-list">
-                    <li>Agent Knowledge Platforms</li>
-                    <li>AI Agents</li>
-                    <li>Agentic Coding</li>
-                    <li>RAG (Retrieval-Augmented Generation)</li>
-                </ul>
             </div>
         </section>
 
@@ -295,13 +438,6 @@
                         </span>
                         <span class="contact-value">jerv</span>
                     </a>
-                    <a href="https://x.com/severalbits" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <span class="contact-label">
-                            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            X
-                        </span>
-                        <span class="contact-value">@severalbits</span>
-                    </a>
                 </div>
             </div>
         </section>
@@ -309,7 +445,12 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Jeremy Venegas</p>
+            <div class="footer-cta">
+                <h2>Practical tech guidance, wherever you’re starting.</h2>
+                <p>I offer one-on-one help for learning AI from scratch, using it confidently in your work, understanding software development, or building an idea of your own.</p>
+                <a href="mailto:jeremymvenegas@gmail.com?subject=Tech%20consulting">Contact me via email &rarr;</a>
+            </div>
+            <p class="footer-copyright">&copy; 2026 <span class="accent-gradient-text">Jeremy Venegas</span></p>
         </div>
     </footer>
 

@@ -1,3 +1,92 @@
+// Theme preference: remember manual choices after the time-based first visit.
+(function () {
+    const toggles = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (!toggles.length) return;
+
+    function applyTheme(theme, remember) {
+        const nextTheme = theme === 'light' ? 'light' : 'dark';
+        const nextLabel = nextTheme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+
+        document.documentElement.dataset.theme = nextTheme;
+        document.documentElement.style.colorScheme = nextTheme;
+        toggles.forEach(function (toggle) {
+            const label = toggle.querySelector('[data-theme-label]');
+            toggle.setAttribute('aria-label', nextLabel);
+            toggle.setAttribute('title', nextLabel);
+            if (label) {
+                label.textContent = nextTheme === 'light' ? 'Dark theme' : 'Light theme';
+            }
+        });
+        themeColor.setAttribute('content', nextTheme === 'light' ? '#f7f7f4' : '#0a0a0a');
+
+        if (remember) {
+            try {
+                localStorage.setItem('theme', nextTheme);
+            } catch (error) {
+                // The theme still works for this visit when storage is unavailable.
+            }
+        }
+
+        window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: nextTheme } }));
+    }
+
+    applyTheme(document.documentElement.dataset.theme, false);
+
+    toggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme, true);
+        });
+    });
+})();
+
+// Compact mobile navigation popover.
+(function () {
+    const toggle = document.getElementById('mobileMenuToggle');
+    const menu = document.getElementById('mobileMenu');
+    if (!toggle || !menu) return;
+
+    function setMenuOpen(isOpen) {
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        toggle.setAttribute('title', isOpen ? 'Close menu' : 'Open menu');
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        menu.classList.toggle('is-open', isOpen);
+    }
+
+    toggle.addEventListener('click', function () {
+        setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            setMenuOpen(false);
+        });
+    });
+
+    document.addEventListener('click', function (event) {
+        if (toggle.getAttribute('aria-expanded') === 'true' &&
+            !menu.contains(event.target) &&
+            !toggle.contains(event.target)) {
+            setMenuOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            toggle.focus();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 640) {
+            setMenuOpen(false);
+        }
+    });
+})();
+
 // Hero dot grid with mouse parallax + color wave
 (function () {
     const canvas = document.getElementById('heroDots');
@@ -29,6 +118,7 @@
         const rect = canvas.parentElement.getBoundingClientRect();
         const cols = Math.ceil(rect.width / spacing) + 1;
         const rows = Math.ceil(rect.height / spacing) + 1;
+        const isLightTheme = document.documentElement.dataset.theme === 'light';
 
         for (let row = 0; row < rows; row++) {
             for (let col = 0; col < cols; col++) {
@@ -40,8 +130,12 @@
                     color = colors[Math.floor(Math.random() * colors.length)];
                     alpha = 0.25 + Math.random() * 0.2;
                 } else {
-                    color = { r: 255, g: 255, b: 255 };
-                    alpha = 0.06 + Math.random() * 0.06;
+                    color = isLightTheme
+                        ? { r: 22, g: 22, b: 20 }
+                        : { r: 255, g: 255, b: 255 };
+                    alpha = isLightTheme
+                        ? 0.08 + Math.random() * 0.05
+                        : 0.06 + Math.random() * 0.06;
                 }
 
                 dots.push({
@@ -244,6 +338,8 @@
         resize();
         draw(performance.now());
     });
+
+    window.addEventListener('themechange', createDots);
 
     resize();
 
