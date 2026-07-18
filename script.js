@@ -112,6 +112,12 @@
     const waveSpeed = 300;
     const waveThickness = 120;
     let waves = [];
+    let ambientWaveTimer;
+    let ambientWaveCount = 0;
+    let heroIsVisible = true;
+    const reducedMotionQuery = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
 
     function createDots() {
         dots = [];
@@ -162,6 +168,33 @@
             startTime: performance.now(),
             maxRadius: maxRadius,
         });
+    }
+
+    function automaticWavesAllowed() {
+        return heroIsVisible &&
+            document.visibilityState === 'visible' &&
+            !(reducedMotionQuery && reducedMotionQuery.matches);
+    }
+
+    function scheduleAmbientWave(useShortDelay) {
+        clearTimeout(ambientWaveTimer);
+        if (!automaticWavesAllowed()) return;
+
+        const minDelay = useShortDelay ? 5000 : 14000;
+        const maxDelay = useShortDelay ? 8000 : 24000;
+        const delay = minDelay + Math.random() * (maxDelay - minDelay);
+
+        ambientWaveTimer = setTimeout(function () {
+            if (automaticWavesAllowed()) {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const x = rect.width * (0.2 + Math.random() * 0.6);
+                const y = rect.height * (0.2 + Math.random() * 0.6);
+                triggerWave(x, y);
+                ambientWaveCount += 1;
+            }
+
+            scheduleAmbientWave(false);
+        }, delay);
     }
 
     function resize() {
@@ -341,13 +374,44 @@
 
     window.addEventListener('themechange', createDots);
 
+    if ('IntersectionObserver' in window) {
+        const heroObserver = new IntersectionObserver(function (entries) {
+            heroIsVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.2;
+            if (heroIsVisible) {
+                scheduleAmbientWave(ambientWaveCount === 0);
+            } else {
+                clearTimeout(ambientWaveTimer);
+            }
+        }, { threshold: 0.2 });
+
+        heroObserver.observe(canvas.parentElement);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+            scheduleAmbientWave(ambientWaveCount === 0);
+        } else {
+            clearTimeout(ambientWaveTimer);
+        }
+    });
+
+    if (reducedMotionQuery) {
+        reducedMotionQuery.addEventListener('change', function () {
+            scheduleAmbientWave(ambientWaveCount === 0);
+        });
+    }
+
     resize();
 
     // Trigger the initial wave on page load from top-left area
     setTimeout(function () {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        triggerWave(rect.width * 0.15, rect.height * 0.3);
+        if (automaticWavesAllowed()) {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            triggerWave(rect.width * 0.15, rect.height * 0.3);
+        }
     }, 400);
+
+    scheduleAmbientWave(true);
 
     draw(performance.now());
 })();

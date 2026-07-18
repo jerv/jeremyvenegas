@@ -613,6 +613,24 @@ header {
     border-bottom: 0;
 }
 
+.resume-link-wrap {
+    margin-top: 2.5rem;
+}
+
+.resume-link-wrap a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 550;
+}
+
+.resume-link-wrap a:hover {
+    border-bottom-color: var(--color-text);
+}
+
 .experience-header {
     display: flex;
     justify-content: space-between;
@@ -816,8 +834,8 @@ header {
     max-width: 520px;
     margin-top: 1.25rem;
     color: var(--color-text-secondary);
-    font-size: 0.8125rem;
-    letter-spacing: 0.02em;
+    font-size: 0.9375rem;
+    line-height: 1.75;
 }
 
 .career-headline {
@@ -911,6 +929,13 @@ header {
     border-radius: 7px;
     font-size: 0.8125rem;
     letter-spacing: -0.04em;
+    transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.career-card-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
 }
 
 .career-card-value {
@@ -1022,6 +1047,10 @@ header {
 
     .career-headline {
         font-size: clamp(1.9rem, 8vw, 2.75rem);
+        background: none;
+        color: var(--color-text);
+        -webkit-text-fill-color: currentColor;
+        animation: none;
     }
 
     .career-summary {
@@ -1032,14 +1061,10 @@ header {
         grid-template-columns: 1fr;
     }
 
-    .career-card {
+    .career-card:nth-child(n) {
         min-height: 0;
         padding: 1.5rem 0;
         border-right: 0;
-        border-bottom: 1px solid var(--color-border);
-    }
-
-    .career-card:nth-child(n + 3) {
         border-bottom: 1px solid var(--color-border);
     }
 
@@ -1052,7 +1077,9 @@ header {
     }
 
     .career-now {
+        flex-direction: column;
         align-items: flex-start;
+        gap: 0.5rem;
         padding: 1.1rem 1.25rem;
     }
 
@@ -1306,45 +1333,8 @@ header {
    ============================ */
 
 footer {
-    padding: 4.5rem 0 3rem;
+    padding: 3rem 0;
     border-top: 1px solid var(--color-border);
-}
-
-.footer-cta {
-    max-width: 720px;
-    padding-bottom: 3.5rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.footer-cta h2 {
-    margin-bottom: 0.75rem;
-    color: var(--color-text);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-}
-
-.footer-cta p {
-    max-width: 640px;
-    margin-bottom: 1.5rem;
-    color: var(--color-text-secondary);
-    font-size: 0.9375rem;
-    line-height: 1.7;
-}
-
-.footer-cta a {
-    display: inline-block;
-    padding-bottom: 0.2rem;
-    color: var(--color-text);
-    border-bottom: 1px solid var(--color-text-muted);
-    font-size: 0.8125rem;
-    font-weight: 550;
-}
-
-.footer-cta a:hover {
-    border-bottom-color: var(--color-text);
 }
 
 .footer-copyright {
@@ -1355,11 +1345,6 @@ footer {
 @media (max-width: 640px) {
     footer {
         padding: 3rem 0 2rem;
-    }
-
-    .footer-cta {
-        padding-bottom: 2.5rem;
-        margin-bottom: 2rem;
     }
 
 }
