@@ -6,9 +6,13 @@ Product-minded builder with over 10 years shipping web and mobile products. Curr
 
 ## Currently Working On
 
-- [Edgebric](https://edgebric.com) — open-source AI Knowledge platform for edge devices
+- Untitled action adventure game for PC and consoles
 - Freelance web & mobile development
 - AI/ML exploration — agents, agentic coding, RAG
+
+## Projects
+
+- [Edgebric](https://github.com/jerv/edgebric) — open-source AI harness for the home
 
 ## Contact
 
